@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════════════
+   Mobile Responsiveness Styles
+   ═══════════════════════════════════════════════════ */
+
+/* Mobile Hamburger Button */
+#mobile-hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 5px;
+  margin-left: -5px;
+}
+
+/* Sidebar Overlay Backdrop */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--modal-overlay);
+  z-index: 900;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Responsive Table Wrapper */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Mobile Breakpoint ─── */
+@media (max-width: 1024px) {
+  
+  /* Make hamburger visible */
+  #mobile-hamburger {
+    display: block;
+  }
+
+  /* Table Containers for scroll */
+  #orders-list, #zari-list, #history-list, .inventory-grid, #workers-list {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    padding-bottom: 10px;
+  }
+  
+  /* Tables ensure they don't squish */
+  .orders-table, .matrix-table, .info-table {
+    min-width: 800px;
+  }
+
+  /* The main app container should be a column instead of row, 
+     but sidebar is absolutely positioned, so just normal layout */
+  /* Fix mobile viewport height issues */
+  #app-container {
+    flex-direction: column;
+    height: calc(100dvh - var(--titlebar-height));
+  }
+
+  #sidebar {
+    position: fixed;
+    top: var(--titlebar-height); /* Below the titlebar */
+    left: 0;
+    transform: translateX(-100%); /* Hidden offscreen */
+    height: calc(100dvh - var(--titlebar-height));
+    z-index: 1000;
+    transition: transform var(--duration-slow) var(--ease);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  #sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+  
+  /* Show overlay when sidebar is open */
+  .sidebar-overlay {
+    display: block;
+    pointer-events: none; /* Only click when active */
+  }
+
+  /* Main content padding reduction and bottom spacing fix */
+  #main-content {
+    padding: 16px;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+  
+  /* Dashboard Cards - force 1 column */
+  .dash-cards {
+    grid-template-columns: 1fr !important;
+  }
+
+  .insights-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .insight-card {
+    min-height: auto;
+  }
+
+  /* Modals */
+  .modal-content, .zari-slip-modal {
+    width: 95% !important;
+    max-width: none !important;
+    max-height: 90vh !important;
+    margin: 20px auto !important;
+    padding: 20px !important;
+  }
+  
+  .zari-modal-body, .modal-body {
+    overflow-y: auto;
+    max-height: calc(90vh - 120px);
+  }
+  
+  /* Form Grids */
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Action groups */
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 10px;
+  }
+  
+  .page-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  /* Make buttons full width in certain areas */
+  .btn {
+    padding: 8px 12px;
+  }
+  
+  .search-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .filter-group {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .filter-group .search-box {
+    width: 100% !important;
+  }
+}

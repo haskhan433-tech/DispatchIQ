@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activate DispatchIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #0a0e1a 0%, #111827 40%, #0f172a 100%);
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      -webkit-app-region: drag;
+    }
+
+    /* ─── Animated Background ─── */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg-orbs .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+    .bg-orbs .orb:nth-child(1) {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #2563eb, transparent);
+      top: -100px; left: -100px;
+      animation-duration: 18s;
+    }
+    .bg-orbs .orb:nth-child(2) {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #7c3aed, transparent);
+      bottom: -80px; right: -80px;
+      animation-duration: 22s;
+      animation-delay: -5s;
+    }
+    .bg-orbs .orb:nth-child(3) {
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, #10b981, transparent);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 25s;
+      animation-delay: -10s;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -40px) scale(1.1); }
+      50% { transform: translate(-20px, 20px) scale(0.95); }
+      75% { transform: translate(40px, 30px) scale(1.05); }
+    }
+
+    /* ─── Card ─── */
+    .activation-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(40px) saturate(1.5);
+      -webkit-backdrop-filter: blur(40px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 48px 44px;
+      width: 520px;
+      max-width: 95vw;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.03),
+        0 25px 60px -12px rgba(0, 0, 0, 0.6),
+        0 0 80px -20px rgba(37, 99, 235, 0.15);
+      -webkit-app-region: no-drag;
+      animation: cardEntry 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    @keyframes cardEntry {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Logo ─── */
+    .logo-area { margin-bottom: 32px; }
+    .logo-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 40px rgba(37, 99, 235, 0.35), 0 8px 24px rgba(0,0,0,0.3);
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(37, 99, 235, 0.35), 0 8px 24px rgba(0,0,0,0.3); }
+      50% { box-shadow: 0 0 60px rgba(37, 99, 235, 0.5), 0 8px 24px rgba(0,0,0,0.3); }
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    /* ─── Machine ID Box ─── */
+    .id-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .id-icon {
+      width: 40px; height: 40px;
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .id-content { flex: 1; min-width: 0; }
+    .id-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #2563eb;
+      margin-bottom: 2px;
+    }
+    .id-value {
+      font-family: 'Inter', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #e2e8f0;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 10px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover {
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    /* ─── Tab Buttons ─── */
+    .input-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: rgba(37, 99, 235, 0.15);
+      color: #60a5fa;
+    }
+    .tab-btn:hover:not(.active) { color: #94a3b8; }
+
+    /* ─── Input Panels ─── */
+    .input-panel { display: none; }
+    .input-panel.active { display: block; }
+
+    .input-group { text-align: left; margin-bottom: 20px; }
+    .input-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .key-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: #fff;
+      font-family: 'Inter', monospace;
+      font-size: 14px;
+      text-align: center;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      resize: none;
+    }
+    .key-input:focus {
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 30px rgba(37, 99, 235, 0.1);
+      outline: none;
+    }
+    .key-input::placeholder { color: #475569; }
+
+    /* ─── File Import ─── */
+    .file-drop-zone {
+      border: 2px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: rgba(0, 0, 0, 0.15);
+    }
+    .file-drop-zone:hover {
+      border-color: rgba(37, 99, 235, 0.4);
+      background: rgba(37, 99, 235, 0.05);
+    }
+    .file-drop-zone.dragover {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.1);
+      box-shadow: 0 0 30px rgba(37, 99, 235, 0.15);
+    }
+    .file-drop-icon {
+      width: 48px; height: 48px;
+      margin: 0 auto 12px;
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .file-drop-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .file-drop-hint {
+      font-size: 12px;
+      color: #475569;
+    }
+
+    /* ─── Buttons ─── */
+    .activate-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .activate-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
+    }
+    .activate-btn:active { transform: translateY(0); }
+    .activate-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .activate-btn .btn-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      animation: shimmer 2.5s infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* ─── Status Messages ─── */
+    .status-msg {
+      font-size: 13px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .status-msg.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+    .status-msg.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    /* ─── Success State ─── */
+    .success-view { display: none; text-align: center; }
+    .success-view.visible { display: block; animation: fadeIn 0.5s ease; }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+      animation: successPop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes successPop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .success-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #10b981;
+    }
+    .success-details {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 20px 0;
+      text-align: left;
+    }
+    .success-detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .success-detail-row:last-child { border: none; }
+    .success-detail-label { color: #64748b; font-size: 13px; }
+    .success-detail-value { color: #e2e8f0; font-size: 13px; font-weight: 600; }
+    .success-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      margin-top: 16px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+    }
+    .success-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4);
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: #475569;
+      text-align: center;
+    }
+    .footer a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer a:hover { text-decoration: underline; }
+
+    /* ─── Window Controls ─── */
+    .win-controls {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      gap: 2px;
+      z-index: 100;
+      -webkit-app-region: no-drag;
+    }
+    .win-btn {
+      width: 36px; height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .win-btn:hover { background: rgba(255,255,255,0.08); color: #f1f5f9; }
+    .win-btn-close:hover { background: #ef4444; color: #fff; }
+
+    /* ─── Loading spinner ─── */
+    .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <!-- Window Controls -->
+  <div class="win-controls">
+    <button class="win-btn" id="btn-minimize" title="Minimize">
+      <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <button class="win-btn win-btn-close" id="btn-close" title="Close">
+      <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+
+  <div class="activation-card">
+
+    <!-- ═══ Activation Form View ═══ -->
+    <div id="activation-form-view">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h1 class="title">DispatchIQ Activation</h1>
+        <p class="subtitle">Enter the license key provided by the seller to activate your system.</p>
+      </div>
+
+      <!-- Machine ID -->
+      <div class="id-box">
+        <div class="id-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="id-content">
+          <div class="id-label">Your Machine ID</div>
+          <div class="id-value" id="machine-id">LOADING...</div>
+        </div>
+        <button class="copy-btn" id="btn-copy" title="Copy Machine ID">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+
+      <!-- Input Method Tabs -->
+      <div class="input-tabs">
+        <button class="tab-btn active" data-tab="paste" id="tab-paste">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -2px; margin-right: 4px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+          Paste Key
+        </button>
+        <button class="tab-btn" data-tab="file" id="tab-file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -2px; margin-right: 4px;"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+          Import File
+        </button>
+      </div>
+
+      <!-- Paste Key Panel -->
+      <div class="input-panel active" id="panel-paste">
+        <div class="input-group">
+          <label for="activation-key">License Key</label>
+          <textarea id="activation-key" class="key-input" rows="3" placeholder="Paste your license key here..." spellcheck="false"></textarea>
+        </div>
+        <button class="activate-btn" id="btn-activate">
+          <span class="btn-shimmer"></span>
+          <span id="btn-activate-text">Activate System</span>
+        </button>
+      </div>
+
+      <!-- File Import Panel -->
+      <div class="input-panel" id="panel-file">
+        <div class="file-drop-zone" id="file-drop-zone">
+          <div class="file-drop-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="file-drop-text">Click to select license file</div>
+          <div class="file-drop-hint">.lic or .txt file from seller</div>
+        </div>
+      </div>
+
+      <!-- Status Message -->
+      <div class="status-msg" id="status-msg"></div>
+
+      <div class="footer">
+        Send your Machine ID to the seller to receive your license key.
+      </div>
+    </div>
+
+    <!-- ═══ Success View ═══ -->
+    <div class="success-view" id="success-view">
+      <div class="success-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2 class="success-title">System Activated!</h2>
+      <p class="subtitle">Your DispatchIQ license has been verified and activated.</p>
+
+      <div class="success-details">
+        <div class="success-detail-row">
+          <span class="success-detail-label">Licensed To</span>
+          <span class="success-detail-value" id="success-customer">—</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="success-detail-label">Valid Until</span>
+          <span class="success-detail-value" id="success-expiry">—</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="success-detail-label">Days Remaining</span>
+          <span class="success-detail-value" id="success-days">—</span>
+        </div>
+      </div>
+
+      <button class="success-btn" id="btn-launch">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -3px; margin-right: 6px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Launch DispatchIQ
+      </button>
+    </div>
+
+  </div>
+
+  <script src="js/activation.js"></script>
+</body>
+</html>

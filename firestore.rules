@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      // Allow read/write for everyone temporarily for testing. 
+      // We will lock this down later with Authentication!
+      allow read, write: if true;
+    }
+  }
+}
