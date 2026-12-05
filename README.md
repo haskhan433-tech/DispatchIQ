@@ -116,6 +116,6 @@ DispatchIQ runs as both:
 
 ## Author
 
-**Hasnain Khan** — [LinkedIn](https://www.linkedin.com/in/hasnain-khan-487345307/)
+**Hasnain Khan** — [LinkedIn](https://www.linkedin.com/in/hasnain-khan-tech/)
 
 Built as a production tool for a live manufacturing operation in Mumbai, India.
